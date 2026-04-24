@@ -8,360 +8,165 @@
   @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap');
 
   :root {
-    --bg: #F5F4F0;
-    --surface: #FFFFFF;
-    --border: #E2E0D8;
-    --border-strong: #C8C5BA;
-    --text: #1A1917;
-    --text-muted: #6B6860;
-    --text-faint: #A09E98;
-    --accent: #1B4F8A;
-    --accent-light: #E8EFF8;
-    --accent-text: #0D2F56;
-    --danger: #8A1B1B;
-    --danger-light: #F8E8E8;
-    --success: #1B6B3A;
-    --success-light: #E8F5EE;
-    --radius: 10px;
-    --radius-sm: 6px;
+    --bg: #F5F4F0; --surface: #FFFFFF; --border: #E2E0D8; --border-strong: #C8C5BA;
+    --text: #1A1917; --text-muted: #6B6860; --text-faint: #A09E98;
+    --accent: #1B4F8A; --accent-light: #E8EFF8; --accent-text: #0D2F56;
+    --danger: #8A1B1B; --radius: 10px; --radius-sm: 6px;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    padding: 0 0 4rem;
-  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 0 0 4rem; }
 
   header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 1rem 1.25rem;
-    position: sticky;
-    top: 0;
-    z-index: 10;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1.25rem; position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  header h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  header p { font-size: 11px; color: var(--text-muted); margin-top: 1px; font-family: 'DM Mono', monospace; }
+
+  .sign-out-btn {
+    font-size: 12px; color: var(--text-faint); background: none;
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    cursor: pointer; padding: 4px 8px; font-family: 'DM Sans', sans-serif;
   }
 
-  header h1 {
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--text);
-  }
-
-  header p {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-top: 1px;
-    font-family: 'DM Mono', monospace;
-  }
-
-  .tabs {
-    display: flex;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 0 1rem;
-  }
-
+  .tabs { display: flex; background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 1rem; }
   .tab {
-    padding: 10px 14px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text-muted);
-    border-bottom: 2px solid transparent;
-    cursor: pointer;
-    transition: color 0.15s, border-color 0.15s;
-    background: none;
-    border-left: none;
-    border-right: none;
-    border-top: none;
+    padding: 10px 14px; font-size: 13px; font-weight: 500; color: var(--text-muted);
+    border-bottom: 2px solid transparent; cursor: pointer; transition: color 0.15s, border-color 0.15s;
+    background: none; border-left: none; border-right: none; border-top: none;
   }
-
-  .tab.active {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-  }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
 
   .page { display: none; padding: 1rem 1.25rem; }
   .page.active { display: block; }
 
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1rem 1.25rem;
-    margin-bottom: 1rem;
-  }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 1rem; }
 
   .section-label {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-faint);
-    margin-bottom: 10px;
-    font-family: 'DM Mono', monospace;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-faint); margin-bottom: 10px; font-family: 'DM Mono', monospace;
   }
 
-  label {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text-muted);
-    display: block;
-    margin-bottom: 4px;
-  }
+  label { font-size: 12px; font-weight: 500; color: var(--text-muted); display: block; margin-bottom: 4px; }
 
   input, select, textarea {
-    width: 100%;
-    padding: 9px 11px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    font-size: 15px;
-    font-family: 'DM Sans', sans-serif;
-    color: var(--text);
-    background: var(--bg);
-    margin-bottom: 12px;
-    transition: border-color 0.15s;
-    -webkit-appearance: none;
+    width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+    font-size: 15px; font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--bg);
+    margin-bottom: 12px; transition: border-color 0.15s; -webkit-appearance: none;
   }
-
-  input:focus, select:focus, textarea:focus {
-    outline: none;
-    border-color: var(--accent);
-    background: var(--surface);
-  }
-
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); background: var(--surface); }
   textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
 
   .btn {
-    display: block;
-    width: 100%;
-    padding: 11px 16px;
-    border-radius: var(--radius-sm);
-    font-size: 14px;
-    font-weight: 500;
-    font-family: 'DM Sans', sans-serif;
-    cursor: pointer;
-    transition: all 0.15s;
-    text-align: center;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--text);
+    display: block; width: 100%; padding: 11px 16px; border-radius: var(--radius-sm); font-size: 14px;
+    font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: all 0.15s;
+    text-align: center; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
   }
-
   .btn:active { transform: scale(0.98); }
-
-  .btn-primary {
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
-  }
-
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
   .btn-primary:hover { background: var(--accent-text); }
+  .btn-sm { display: inline-block; width: auto; padding: 5px 10px; font-size: 12px; }
+  .btn-danger-ghost { color: var(--danger); border-color: transparent; background: none; }
 
-  .btn-sm {
-    display: inline-block;
-    width: auto;
-    padding: 5px 10px;
-    font-size: 12px;
-  }
-
-  .btn-danger-ghost {
-    color: var(--danger);
-    border-color: transparent;
-    background: none;
-  }
-
-  .filter-row {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-
+  .filter-row { display: flex; gap: 8px; margin-bottom: 12px; }
   .filter-row select { margin-bottom: 0; flex: 1; font-size: 13px; }
 
-  .entry {
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border);
-  }
-
+  .entry { padding: 10px 0; border-bottom: 1px solid var(--border); }
   .entry:last-child { border-bottom: none; }
-
-  .entry-meta {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 4px;
-  }
-
-  .entry-date {
-    font-size: 11px;
-    font-family: 'DM Mono', monospace;
-    color: var(--text-muted);
-  }
-
+  .entry-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .entry-date { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--text-muted); }
   .branch-pill {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    padding: 2px 7px;
-    border-radius: 99px;
-    background: var(--accent-light);
-    color: var(--accent-text);
-    font-family: 'DM Mono', monospace;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.05em; padding: 2px 7px; border-radius: 99px;
+    background: var(--accent-light); color: var(--accent-text); font-family: 'DM Mono', monospace;
   }
-
-  .entry-desc {
-    font-size: 14px;
-    color: var(--text);
-    line-height: 1.5;
-  }
-
+  .entry-desc { font-size: 14px; color: var(--text); line-height: 1.5; }
   .entry-actions { margin-top: 6px; }
 
-  .empty-state {
-    text-align: center;
-    padding: 2.5rem 1rem;
-    color: var(--text-faint);
-    font-size: 14px;
-  }
-
+  .empty-state { text-align: center; padding: 2.5rem 1rem; color: var(--text-faint); font-size: 14px; }
   .empty-state .icon { font-size: 28px; margin-bottom: 8px; }
 
-  .stat-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 1rem;
-  }
-
-  .stat-card {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 10px 12px;
-  }
-
-  .stat-value {
-    font-size: 22px;
-    font-weight: 600;
-    color: var(--text);
-    line-height: 1;
-    margin-bottom: 2px;
-  }
-
-  .stat-label {
-    font-size: 11px;
-    color: var(--text-muted);
-    font-family: 'DM Mono', monospace;
-  }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 1rem; }
+  .stat-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; }
+  .stat-value { font-size: 22px; font-weight: 600; color: var(--text); line-height: 1; margin-bottom: 2px; }
+  .stat-label { font-size: 11px; color: var(--text-muted); font-family: 'DM Mono', monospace; }
 
   .branch-breakdown { margin-top: 8px; }
-
-  .branch-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 5px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 13px;
-  }
-
+  .branch-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
   .branch-row:last-child { border-bottom: none; }
+  .branch-bar-wrap { flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .branch-bar { height: 100%; background: var(--accent); border-radius: 2px; transition: width 0.4s ease; }
+  .branch-count { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-muted); min-width: 20px; text-align: right; }
 
-  .branch-bar-wrap {
-    flex: 1;
-    height: 4px;
-    background: var(--border);
-    border-radius: 2px;
-    overflow: hidden;
-  }
-
-  .branch-bar {
-    height: 100%;
-    background: var(--accent);
-    border-radius: 2px;
-    transition: width 0.4s ease;
-  }
-
-  .branch-count {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--text-muted);
-    min-width: 20px;
-    text-align: right;
-  }
-
-  .export-info {
-    background: var(--accent-light);
-    border: 1px solid #C5D5E8;
-    border-radius: var(--radius-sm);
-    padding: 10px 12px;
-    font-size: 13px;
-    color: var(--accent-text);
-    margin-bottom: 12px;
-    line-height: 1.5;
-  }
-
+  .export-info { background: var(--accent-light); border: 1px solid #C5D5E8; border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13px; color: var(--accent-text); margin-bottom: 12px; line-height: 1.5; }
   .month-group { margin-bottom: 1.25rem; }
-
-  .month-header {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    font-family: 'DM Mono', monospace;
-    padding: 6px 0 8px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 4px;
-  }
+  .month-header { font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-muted); font-family: 'DM Mono', monospace; padding: 6px 0 8px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
 
   .toast {
-    position: fixed;
-    bottom: 1.5rem;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--text);
-    color: var(--bg);
-    padding: 9px 18px;
-    border-radius: 99px;
-    font-size: 13px;
-    font-weight: 500;
-    opacity: 0;
-    transition: opacity 0.25s;
-    pointer-events: none;
-    z-index: 100;
-    white-space: nowrap;
+    position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+    background: var(--text); color: var(--bg); padding: 9px 18px; border-radius: 99px;
+    font-size: 13px; font-weight: 500; opacity: 0; transition: opacity 0.25s;
+    pointer-events: none; z-index: 100; white-space: nowrap;
   }
 
   .divider { height: 1px; background: var(--border); margin: 12px 0; }
+  #export-filename { font-family: 'DM Mono', monospace; font-size: 13px; background: var(--bg); }
 
-  #export-filename {
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    background: var(--bg);
+  #auth-screen {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; min-height: 75vh; padding: 2rem 1.5rem; text-align: center;
   }
+  #auth-screen h2 { font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+  #auth-screen p { font-size: 14px; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.6; max-width: 300px; }
+
+  .setup-note {
+    background: #FFFBEA; border: 1px solid #E8D49A; border-radius: var(--radius-sm);
+    padding: 12px 14px; font-size: 12px; color: #6B5200; margin-top: 1rem;
+    text-align: left; line-height: 1.7; max-width: 320px; display: none;
+  }
+
+  .sync-status { font-size: 11px; color: var(--text-faint); font-family: 'DM Mono', monospace; margin-top: 2px; }
+  .sync-status.syncing { color: var(--accent); }
+  .sync-status.error { color: var(--danger); }
 </style>
 </head>
 <body>
 
+<!-- AUTH SCREEN -->
+<div id="auth-screen">
+  <div style="font-size:40px;margin-bottom:16px;">📋</div>
+  <h2>Facilities Task Logger</h2>
+  <p>Sign in with Google to load and save your entries securely to Google Drive.</p>
+  <button class="btn btn-primary" style="width:auto;padding:12px 28px;" onclick="signIn()">Sign in with Google</button>
+  <div class="setup-note" id="setup-note">
+    <strong>One-time setup needed:</strong><br>
+    Open <code>index.html</code> and replace <code>YOUR_GOOGLE_CLIENT_ID_HERE</code> at the top of the script with your OAuth Client ID.<br><br>
+    See <strong>SETUP.md</strong> in your repository for step-by-step instructions.
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="main-app" style="display:none;">
+
 <header>
-  <h1>Facilities Task Logger</h1>
-  <p id="header-date">Loading…</p>
+  <div>
+    <h1>Facilities Task Logger</h1>
+    <p id="header-date"></p>
+  </div>
+  <div style="text-align:right;">
+    <div class="sync-status" id="sync-status">Connecting…</div>
+    <button class="sign-out-btn" onclick="signOut()">Sign out</button>
+  </div>
 </header>
 
 <div class="tabs">
-  <button class="tab active" onclick="showTab('log')">Log task</button>
-  <button class="tab" onclick="showTab('history')">History</button>
-  <button class="tab" onclick="showTab('export')">Export</button>
-  <button class="tab" onclick="showTab('summary')">Summary</button>
+  <button class="tab active" onclick="showTab('log',this)">Log task</button>
+  <button class="tab" onclick="showTab('history',this)">History</button>
+  <button class="tab" onclick="showTab('export',this)">Export</button>
+  <button class="tab" onclick="showTab('summary',this)">Summary</button>
 </div>
 
-<!-- LOG TAB -->
 <div class="page active" id="tab-log">
   <div class="card">
     <div class="section-label">New entry</div>
@@ -370,35 +175,27 @@
     <label>Branch</label>
     <select id="inp-branch">
       <option value="">Select branch…</option>
-      <option>Sarbanes</option>
-      <option>Schumaker</option>
-      <option>Riley</option>
-      <option>Centre</option>
-      <option>Vehicles</option>
+      <option>Sarbanes</option><option>Schumaker</option>
+      <option>Riley</option><option>Centre</option><option>Vehicles</option>
     </select>
     <label>Task completed</label>
     <textarea id="inp-desc" placeholder="Describe what you completed…"></textarea>
     <button class="btn btn-primary" onclick="addEntry()">Add entry</button>
   </div>
-
-  <div class="card" id="today-card">
+  <div class="card">
     <div class="section-label">Today so far</div>
     <div id="today-list"><div class="empty-state"><div class="icon">📋</div>Nothing logged today yet.</div></div>
   </div>
 </div>
 
-<!-- HISTORY TAB -->
 <div class="page" id="tab-history">
   <div class="card">
     <div class="section-label">All entries</div>
     <div class="filter-row">
       <select id="filter-branch" onchange="renderHistory()">
         <option value="">All branches</option>
-        <option>Sarbanes</option>
-        <option>Schumaker</option>
-        <option>Riley</option>
-        <option>Centre</option>
-        <option>Vehicles</option>
+        <option>Sarbanes</option><option>Schumaker</option>
+        <option>Riley</option><option>Centre</option><option>Vehicles</option>
       </select>
       <select id="filter-period" onchange="renderHistory()">
         <option value="all">All time</option>
@@ -411,49 +208,31 @@
   </div>
 </div>
 
-<!-- EXPORT TAB -->
 <div class="page" id="tab-export">
   <div class="card">
     <div class="section-label">Export to file</div>
-    <div class="export-info">
-      This creates a formatted text file for your shared Google Drive folder. Each month gets its own file named <strong>Facilities Daily Tasks_Month_Year.txt</strong>.
-    </div>
+    <div class="export-info">Creates a formatted text file named <strong>Facilities Daily Tasks_Month_Year.txt</strong> — download it and upload to your shared Drive folder.</div>
     <label>Month to export</label>
-    <select id="export-month" onchange="updateExportPreview()">
-    </select>
-    <label>File name (auto-generated)</label>
+    <select id="export-month" onchange="updateExportPreview()"></select>
+    <label>File name</label>
     <input type="text" id="export-filename" readonly>
     <div class="divider"></div>
     <div id="export-preview" style="font-size:13px;color:var(--text-muted);margin-bottom:12px;font-family:'DM Mono',monospace;white-space:pre-line;max-height:160px;overflow-y:auto;"></div>
     <button class="btn btn-primary" onclick="downloadExport()" style="margin-bottom:8px;">Download file</button>
     <button class="btn" onclick="copyExport()">Copy to clipboard</button>
-    <p style="font-size:12px;color:var(--text-faint);margin-top:10px;text-align:center;">Download the file, then upload it to your shared Google Drive folder.</p>
   </div>
   <div class="card">
     <div class="section-label">Export history</div>
-    <div id="export-history-list"><div class="empty-state" style="padding:1rem 0;"><p>No exports yet.</p></div></div>
+    <div id="export-history-list"><div class="empty-state" style="padding:1rem 0;font-size:13px;">No exports yet.</div></div>
   </div>
 </div>
 
-<!-- SUMMARY TAB -->
 <div class="page" id="tab-summary">
   <div class="stat-grid">
-    <div class="stat-card">
-      <div class="stat-value" id="stat-today">0</div>
-      <div class="stat-label">Today</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-value" id="stat-month">0</div>
-      <div class="stat-label">This month</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-value" id="stat-week">0</div>
-      <div class="stat-label">This week</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-value" id="stat-total">0</div>
-      <div class="stat-label">All time</div>
-    </div>
+    <div class="stat-card"><div class="stat-value" id="stat-today">0</div><div class="stat-label">Today</div></div>
+    <div class="stat-card"><div class="stat-value" id="stat-month">0</div><div class="stat-label">This month</div></div>
+    <div class="stat-card"><div class="stat-value" id="stat-week">0</div><div class="stat-label">This week</div></div>
+    <div class="stat-card"><div class="stat-value" id="stat-total">0</div><div class="stat-label">All time</div></div>
   </div>
   <div class="card">
     <div class="section-label">This month by branch</div>
@@ -461,159 +240,236 @@
   </div>
 </div>
 
+</div><!-- /main-app -->
 <div class="toast" id="toast"></div>
 
 <script>
+// ─────────────────────────────────────────────────────────────────────────────
+// CONFIGURATION: Replace with your OAuth Client ID from Google Cloud Console
+// See SETUP.md for step-by-step instructions
+// ─────────────────────────────────────────────────────────────────────────────
+const CLIENT_ID = '768760247794-n3bd74ae2ok856gfebt14esbmj16ojaf.apps.googleusercontent.com';
+
 const BRANCHES = ['Sarbanes','Schumaker','Riley','Centre','Vehicles'];
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-const STORAGE_KEY = 'facilities_tasks_v2';
-const EXPORT_LOG_KEY = 'facilities_exports_v1';
+const SCOPES = 'https://www.googleapis.com/auth/drive.appdata';
+const DATA_FILENAME = 'facilities_tasks_data.json';
 
+let tokenClient = null;
+let accessToken = null;
+let driveFileId = null;
 let entries = [];
 let exportLog = [];
+let saveTimer = null;
 
-function load() {
-  try { entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e) { entries = []; }
-  try { exportLog = JSON.parse(localStorage.getItem(EXPORT_LOG_KEY) || '[]'); } catch(e) { exportLog = []; }
+// ── Auth ──────────────────────────────────────────────────────────────────────
+function initGoogleAuth() {
+  if (CLIENT_ID === 'YOUR_GOOGLE_CLIENT_ID_HERE') {
+    document.getElementById('setup-note').style.display = 'block';
+    return;
+  }
+  tokenClient = google.accounts.oauth2.initTokenClient({
+    client_id: CLIENT_ID,
+    scope: SCOPES,
+    callback: async (resp) => {
+      if (resp.error) { showToast('Sign-in failed — check your Client ID'); return; }
+      accessToken = resp.access_token;
+      localStorage.setItem('gd_token_v1', accessToken);
+      showApp();
+      await loadFromDrive();
+    }
+  });
+  const saved = localStorage.getItem('gd_token_v1');
+  if (saved) { accessToken = saved; showApp(); loadFromDrive(); }
 }
 
-function save() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+function signIn() {
+  if (CLIENT_ID === 'YOUR_GOOGLE_CLIENT_ID_HERE') {
+    document.getElementById('setup-note').style.display = 'block';
+    showToast('Add your Client ID first — see SETUP.md');
+    return;
+  }
+  tokenClient.requestAccessToken({ prompt: '' });
 }
 
-function saveExportLog() {
-  localStorage.setItem(EXPORT_LOG_KEY, JSON.stringify(exportLog));
+function signOut() {
+  if (accessToken) google.accounts.oauth2.revoke(accessToken, () => {});
+  accessToken = null; driveFileId = null;
+  localStorage.removeItem('gd_token_v1');
+  document.getElementById('auth-screen').style.display = 'flex';
+  document.getElementById('main-app').style.display = 'none';
 }
 
-function todayISO() {
-  return new Date().toISOString().slice(0,10);
+function showApp() {
+  document.getElementById('auth-screen').style.display = 'none';
+  document.getElementById('main-app').style.display = 'block';
+  document.getElementById('inp-date').value = todayISO();
+  document.getElementById('header-date').textContent =
+    new Date().toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric', year:'numeric'});
 }
 
-function formatDate(iso) {
-  const [y,m,d] = iso.split('-');
-  return `${MONTHS[+m-1].slice(0,3)} ${+d}, ${y}`;
+// ── Drive API ─────────────────────────────────────────────────────────────────
+function setSyncStatus(msg, cls) {
+  const el = document.getElementById('sync-status');
+  el.textContent = msg;
+  el.className = 'sync-status' + (cls ? ' ' + cls : '');
 }
 
+async function driveRequest(url, options = {}) {
+  const r = await fetch(url, {
+    ...options,
+    headers: { 'Authorization': `Bearer ${accessToken}`, ...(options.headers || {}) }
+  });
+  if (r.status === 401) { setSyncStatus('Session expired', 'error'); signOut(); return null; }
+  return r;
+}
+
+async function findDataFile() {
+  const r = await driveRequest(
+    `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=name='${DATA_FILENAME}'&fields=files(id)`
+  );
+  if (!r || !r.ok) return null;
+  const d = await r.json();
+  return d.files && d.files[0] ? d.files[0].id : null;
+}
+
+async function loadFromDrive() {
+  setSyncStatus('Loading…', 'syncing');
+  try {
+    driveFileId = await findDataFile();
+    if (!driveFileId) {
+      entries = []; exportLog = [];
+      renderAll();
+      setSyncStatus('Drive connected · no data yet');
+      return;
+    }
+    const r = await driveRequest(`https://www.googleapis.com/drive/v3/files/${driveFileId}?alt=media`);
+    if (!r || !r.ok) { setSyncStatus('Load error', 'error'); return; }
+    const data = await r.json();
+    entries = data.entries || [];
+    exportLog = data.exportLog || [];
+    renderAll();
+    setSyncStatus(`Synced · ${entries.length} entr${entries.length === 1 ? 'y' : 'ies'}`);
+  } catch(e) {
+    setSyncStatus('Could not reach Drive', 'error');
+  }
+}
+
+async function saveToDrive() {
+  if (!accessToken) return;
+  setSyncStatus('Saving…', 'syncing');
+  try {
+    const blob = new Blob([JSON.stringify({ entries, exportLog, savedAt: new Date().toISOString() })], { type: 'application/json' });
+    if (driveFileId) {
+      await driveRequest(
+        `https://www.googleapis.com/upload/drive/v3/files/${driveFileId}?uploadType=media`,
+        { method: 'PATCH', body: blob, headers: { 'Content-Type': 'application/json' } }
+      );
+    } else {
+      const form = new FormData();
+      form.append('metadata', new Blob([JSON.stringify({ name: DATA_FILENAME, parents: ['appDataFolder'] })], { type: 'application/json' }));
+      form.append('file', blob);
+      const r = await driveRequest('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', { method: 'POST', body: form });
+      if (r && r.ok) { const d = await r.json(); driveFileId = d.id; }
+    }
+    setSyncStatus('Saved to Drive ✓');
+  } catch(e) { setSyncStatus('Save failed', 'error'); }
+}
+
+function save() { clearTimeout(saveTimer); saveTimer = setTimeout(saveToDrive, 1200); }
+function saveExportLog() { save(); }
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+function todayISO() { return new Date().toISOString().slice(0,10); }
+function formatDate(iso) { const [y,m,d]=iso.split('-'); return `${MONTHS[+m-1].slice(0,3)} ${+d}, ${y}`; }
 function getMonthKey(iso) { return iso.slice(0,7); }
-
-function monthLabel(key) {
-  const [y,m] = key.split('-');
-  return `${MONTHS[+m-1]} ${y}`;
-}
+function monthLabel(key) { const [y,m]=key.split('-'); return `${MONTHS[+m-1]} ${y}`; }
 
 function filterByPeriod(list, period) {
-  const now = new Date();
-  const today = todayISO();
+  const now = new Date(), today = todayISO();
   const weekAgo = new Date(now); weekAgo.setDate(now.getDate()-7);
   const monthStart = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-01`;
-  if (period === 'today') return list.filter(e => e.date === today);
-  if (period === 'week') return list.filter(e => new Date(e.date) >= weekAgo);
-  if (period === 'month') return list.filter(e => e.date >= monthStart);
+  if (period==='today') return list.filter(e=>e.date===today);
+  if (period==='week') return list.filter(e=>new Date(e.date)>=weekAgo);
+  if (period==='month') return list.filter(e=>e.date>=monthStart);
   return list;
 }
 
-function showTab(name) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+// ── UI ────────────────────────────────────────────────────────────────────────
+function showTab(name, btn) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   document.getElementById('tab-'+name).classList.add('active');
-  event.target.classList.add('active');
-  if (name === 'history') renderHistory();
-  if (name === 'export') renderExportTab();
-  if (name === 'summary') renderSummary();
+  btn.classList.add('active');
+  if (name==='history') renderHistory();
+  if (name==='export') renderExportTab();
+  if (name==='summary') renderSummary();
 }
 
 function addEntry() {
-  const date = document.getElementById('inp-date').value;
-  const branch = document.getElementById('inp-branch').value;
-  const desc = document.getElementById('inp-desc').value.trim();
-  if (!date || !branch || !desc) { showToast('Please fill in all fields'); return; }
+  const date=document.getElementById('inp-date').value;
+  const branch=document.getElementById('inp-branch').value;
+  const desc=document.getElementById('inp-desc').value.trim();
+  if (!date||!branch||!desc) { showToast('Please fill in all fields'); return; }
   entries.unshift({ id: Date.now(), date, branch, desc });
   save();
-  document.getElementById('inp-desc').value = '';
-  document.getElementById('inp-branch').value = '';
+  document.getElementById('inp-desc').value='';
+  document.getElementById('inp-branch').value='';
   renderToday();
-  showToast('Entry added ✓');
+  showToast('Entry saved ✓');
 }
 
 function deleteEntry(id) {
-  entries = entries.filter(e => e.id !== id);
-  save();
-  renderToday();
-  renderHistory();
-  renderSummary();
+  entries=entries.filter(e=>e.id!==id);
+  save(); renderToday(); renderHistory(); renderSummary();
   showToast('Entry removed');
 }
 
-function entryHTML(e, showDelete) {
+function entryHTML(e, del) {
   return `<div class="entry">
-    <div class="entry-meta">
-      <span class="entry-date">${formatDate(e.date)}</span>
-      <span class="branch-pill">${e.branch}</span>
-    </div>
+    <div class="entry-meta"><span class="entry-date">${formatDate(e.date)}</span><span class="branch-pill">${e.branch}</span></div>
     <div class="entry-desc">${e.desc}</div>
-    ${showDelete ? `<div class="entry-actions"><button class="btn btn-sm btn-danger-ghost" onclick="deleteEntry(${e.id})">Remove</button></div>` : ''}
+    ${del?`<div class="entry-actions"><button class="btn btn-sm btn-danger-ghost" onclick="deleteEntry(${e.id})">Remove</button></div>`:''}
   </div>`;
 }
 
 function renderToday() {
-  const today = todayISO();
-  const todayEntries = entries.filter(e => e.date === today);
-  const el = document.getElementById('today-list');
-  if (!todayEntries.length) {
-    el.innerHTML = '<div class="empty-state"><div class="icon">📋</div>Nothing logged today yet.</div>';
-  } else {
-    el.innerHTML = todayEntries.map(e => entryHTML(e, true)).join('');
-  }
+  const list=entries.filter(e=>e.date===todayISO());
+  document.getElementById('today-list').innerHTML = list.length
+    ? list.map(e=>entryHTML(e,true)).join('')
+    : '<div class="empty-state"><div class="icon">📋</div>Nothing logged today yet.</div>';
 }
 
 function renderHistory() {
-  const branch = document.getElementById('filter-branch').value;
-  const period = document.getElementById('filter-period').value;
-  let list = entries;
-  if (branch) list = list.filter(e => e.branch === branch);
-  list = filterByPeriod(list, period);
-  const el = document.getElementById('history-list');
-  if (!list.length) {
-    el.innerHTML = '<div class="empty-state"><div class="icon">🔍</div>No entries match this filter.</div>';
-    return;
-  }
-  // Group by month
-  const groups = {};
-  for (const e of list) {
-    const mk = getMonthKey(e.date);
-    if (!groups[mk]) groups[mk] = [];
-    groups[mk].push(e);
-  }
-  el.innerHTML = Object.keys(groups).sort((a,b) => b.localeCompare(a)).map(mk =>
-    `<div class="month-group">
-      <div class="month-header">${monthLabel(mk)}</div>
-      ${groups[mk].map(e => entryHTML(e, true)).join('')}
-    </div>`
+  const branch=document.getElementById('filter-branch').value;
+  const period=document.getElementById('filter-period').value;
+  let list=entries;
+  if (branch) list=list.filter(e=>e.branch===branch);
+  list=filterByPeriod(list,period);
+  const el=document.getElementById('history-list');
+  if (!list.length) { el.innerHTML='<div class="empty-state"><div class="icon">🔍</div>No entries match this filter.</div>'; return; }
+  const groups={};
+  list.forEach(e=>{ const mk=getMonthKey(e.date); if(!groups[mk]) groups[mk]=[]; groups[mk].push(e); });
+  el.innerHTML=Object.keys(groups).sort((a,b)=>b.localeCompare(a)).map(mk=>
+    `<div class="month-group"><div class="month-header">${monthLabel(mk)}</div>${groups[mk].map(e=>entryHTML(e,true)).join('')}</div>`
   ).join('');
 }
 
 function renderSummary() {
-  const today = todayISO();
-  const now = new Date();
-  const monthStart = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-01`;
-  const weekAgo = new Date(now); weekAgo.setDate(now.getDate()-7);
-
-  document.getElementById('stat-today').textContent = entries.filter(e => e.date === today).length;
-  document.getElementById('stat-month').textContent = entries.filter(e => e.date >= monthStart).length;
-  document.getElementById('stat-week').textContent = entries.filter(e => new Date(e.date) >= weekAgo).length;
-  document.getElementById('stat-total').textContent = entries.length;
-
-  const monthEntries = entries.filter(e => e.date >= monthStart);
-  const counts = {};
-  BRANCHES.forEach(b => counts[b] = 0);
-  monthEntries.forEach(e => { if (counts[e.branch] !== undefined) counts[e.branch]++; });
-  const max = Math.max(...Object.values(counts), 1);
-  const el = document.getElementById('branch-breakdown');
-  if (!monthEntries.length) {
-    el.innerHTML = '<div class="empty-state" style="padding:1rem 0;font-size:13px;">No entries this month yet.</div>';
-    return;
-  }
-  el.innerHTML = BRANCHES.map(b => `
+  const today=todayISO(), now=new Date();
+  const monthStart=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-01`;
+  const weekAgo=new Date(now); weekAgo.setDate(now.getDate()-7);
+  document.getElementById('stat-today').textContent=entries.filter(e=>e.date===today).length;
+  document.getElementById('stat-month').textContent=entries.filter(e=>e.date>=monthStart).length;
+  document.getElementById('stat-week').textContent=entries.filter(e=>new Date(e.date)>=weekAgo).length;
+  document.getElementById('stat-total').textContent=entries.length;
+  const monthEntries=entries.filter(e=>e.date>=monthStart);
+  const counts={}; BRANCHES.forEach(b=>counts[b]=0);
+  monthEntries.forEach(e=>{ if(counts[e.branch]!==undefined) counts[e.branch]++; });
+  const max=Math.max(...Object.values(counts),1);
+  const el=document.getElementById('branch-breakdown');
+  if (!monthEntries.length) { el.innerHTML='<div class="empty-state" style="padding:1rem 0;font-size:13px;">No entries this month yet.</div>'; return; }
+  el.innerHTML=BRANCHES.map(b=>`
     <div class="branch-row">
       <span style="font-size:12px;font-weight:500;min-width:72px;color:var(--text-muted)">${b}</span>
       <div class="branch-bar-wrap"><div class="branch-bar" style="width:${Math.round(counts[b]/max*100)}%"></div></div>
@@ -621,100 +477,83 @@ function renderSummary() {
     </div>`).join('');
 }
 
+function renderAll() { renderToday(); }
+
+// ── Export ────────────────────────────────────────────────────────────────────
 function getAvailableMonths() {
-  const keys = [...new Set(entries.map(e => getMonthKey(e.date)))].sort((a,b) => b.localeCompare(a));
-  const now = new Date();
-  const thisMonth = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+  const keys=[...new Set(entries.map(e=>getMonthKey(e.date)))].sort((a,b)=>b.localeCompare(a));
+  const now=new Date(), thisMonth=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
   if (!keys.includes(thisMonth)) keys.unshift(thisMonth);
   return keys;
 }
 
 function buildExportText(monthKey) {
-  const list = entries.filter(e => getMonthKey(e.date) === monthKey).slice().sort((a,b) => a.date.localeCompare(b.date));
-  const label = monthLabel(monthKey);
-  const groups = {};
-  BRANCHES.forEach(b => groups[b] = []);
-  list.forEach(e => { if (groups[e.branch]) groups[e.branch].push(e); });
-
-  let out = `FACILITIES DAILY TASKS — ${label.toUpperCase()}\n`;
-  out += `${'='.repeat(50)}\n`;
-  out += `Generated: ${new Date().toLocaleDateString('en-US', {month:'long',day:'numeric',year:'numeric'})}\n`;
-  out += `Total tasks: ${list.length}\n\n`;
-
-  for (const branch of BRANCHES) {
-    if (!groups[branch].length) continue;
-    out += `${branch.toUpperCase()} (${groups[branch].length} task${groups[branch].length > 1 ? 's' : ''})\n`;
-    out += `${'-'.repeat(30)}\n`;
-    for (const e of groups[branch]) {
-      out += `  • ${formatDate(e.date)}: ${e.desc}\n`;
-    }
-    out += '\n';
+  const list=entries.filter(e=>getMonthKey(e.date)===monthKey).slice().sort((a,b)=>a.date.localeCompare(b.date));
+  const label=monthLabel(monthKey);
+  const groups={}; BRANCHES.forEach(b=>groups[b]=[]);
+  list.forEach(e=>{ if(groups[e.branch]) groups[e.branch].push(e); });
+  let out=`FACILITIES DAILY TASKS — ${label.toUpperCase()}\n${'='.repeat(50)}\n`;
+  out+=`Generated: ${new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}\n`;
+  out+=`Total tasks: ${list.length}\n\n`;
+  for (const b of BRANCHES) {
+    if (!groups[b].length) continue;
+    out+=`${b.toUpperCase()} (${groups[b].length} task${groups[b].length>1?'s':''})\n${'-'.repeat(30)}\n`;
+    groups[b].forEach(e=>out+=`  • ${formatDate(e.date)}: ${e.desc}\n`);
+    out+='\n';
   }
   return out;
 }
 
 function getFilename(monthKey) {
-  const [y, m] = monthKey.split('-');
+  const [y,m]=monthKey.split('-');
   return `Facilities Daily Tasks_${MONTHS[+m-1]}_${y}.txt`;
 }
 
 function renderExportTab() {
-  const months = getAvailableMonths();
-  const sel = document.getElementById('export-month');
-  sel.innerHTML = months.map(k => `<option value="${k}">${monthLabel(k)}</option>`).join('');
-  updateExportPreview();
-  renderExportLog();
+  const months=getAvailableMonths();
+  document.getElementById('export-month').innerHTML=months.map(k=>`<option value="${k}">${monthLabel(k)}</option>`).join('');
+  updateExportPreview(); renderExportLog();
 }
 
 function updateExportPreview() {
-  const mk = document.getElementById('export-month').value;
+  const mk=document.getElementById('export-month').value;
   if (!mk) return;
-  document.getElementById('export-filename').value = getFilename(mk);
-  const preview = buildExportText(mk);
-  const lines = preview.split('\n').slice(0, 12).join('\n');
-  document.getElementById('export-preview').textContent = lines + (preview.split('\n').length > 12 ? '\n…' : '');
+  document.getElementById('export-filename').value=getFilename(mk);
+  const preview=buildExportText(mk);
+  const lines=preview.split('\n').slice(0,12).join('\n');
+  document.getElementById('export-preview').textContent=lines+(preview.split('\n').length>12?'\n…':'');
 }
 
 function downloadExport() {
-  const mk = document.getElementById('export-month').value;
-  if (!mk) return;
-  const text = buildExportText(mk);
-  const filename = getFilename(mk);
-  const blob = new Blob([text], { type: 'text/plain' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = filename; a.click();
+  const mk=document.getElementById('export-month').value; if (!mk) return;
+  const text=buildExportText(mk), filename=getFilename(mk);
+  const url=URL.createObjectURL(new Blob([text],{type:'text/plain'}));
+  const a=document.createElement('a'); a.href=url; a.download=filename; a.click();
   URL.revokeObjectURL(url);
   logExport(mk, filename);
-  showToast('File downloaded — upload to Drive');
+  showToast('Downloaded — upload to your shared Drive folder');
 }
 
 function copyExport() {
-  const mk = document.getElementById('export-month').value;
-  if (!mk) return;
-  const text = buildExportText(mk);
-  navigator.clipboard.writeText(text).then(() => {
+  const mk=document.getElementById('export-month').value; if (!mk) return;
+  navigator.clipboard.writeText(buildExportText(mk)).then(()=>{
     logExport(mk, getFilename(mk));
-    showToast('Copied — paste into Google Doc');
+    showToast('Copied to clipboard');
   });
 }
 
 function logExport(mk, filename) {
   exportLog.unshift({ date: new Date().toISOString(), month: mk, filename });
-  if (exportLog.length > 20) exportLog.pop();
-  saveExportLog();
-  renderExportLog();
+  if (exportLog.length>20) exportLog.pop();
+  saveExportLog(); renderExportLog();
 }
 
 function renderExportLog() {
-  const el = document.getElementById('export-history-list');
-  if (!exportLog.length) {
-    el.innerHTML = '<div class="empty-state" style="padding:1rem 0;font-size:13px;color:var(--text-faint);">No exports yet.</div>';
-    return;
-  }
-  el.innerHTML = exportLog.slice(0, 8).map(ex => {
-    const d = new Date(ex.date);
-    const when = d.toLocaleDateString('en-US', {month:'short',day:'numeric'}) + ' ' + d.toLocaleTimeString('en-US', {hour:'numeric',minute:'2-digit'});
+  const el=document.getElementById('export-history-list');
+  if (!exportLog.length) { el.innerHTML='<div class="empty-state" style="padding:1rem 0;font-size:13px;color:var(--text-faint);">No exports yet.</div>'; return; }
+  el.innerHTML=exportLog.slice(0,8).map(ex=>{
+    const d=new Date(ex.date);
+    const when=d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
     return `<div style="padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;">
       <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text-faint);margin-bottom:2px;">${when}</div>
       <div style="color:var(--text-muted)">${ex.filename}</div>
@@ -723,23 +562,11 @@ function renderExportLog() {
 }
 
 function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.style.opacity = 1;
-  clearTimeout(t._timer);
-  t._timer = setTimeout(() => t.style.opacity = 0, 2400);
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.style.opacity=1;
+  clearTimeout(t._timer); t._timer=setTimeout(()=>t.style.opacity=0, 2400);
 }
-
-function init() {
-  load();
-  const now = new Date();
-  document.getElementById('inp-date').value = todayISO();
-  document.getElementById('header-date').textContent =
-    now.toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric', year:'numeric'});
-  renderToday();
-}
-
-init();
 </script>
+<script src="https://accounts.google.com/gsi/client" async defer onload="initGoogleAuth()"></script>
 </body>
 </html>
